@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Duo Vol Sync</string>
+    <string name="tile_label">Vol sync</string>
+    <string name="description">Keeps the lower-screen app volume in step with the main volume on Retroid dual-screen devices.\n\nWhile it is on, changing the main volume with the hardware volume keys sets the lower-screen volume to the same level. If you change the lower-screen volume by hand, it stays as you set it until the next volume key press.</string>
+    <string name="switch_label">Volume sync</string>
+    <string name="main_volume">Main volume %1$d / %2$d</string>
+    <string name="secondary_volume">Lower screen volume %1$s / %2$d</string>
+    <string name="muted">(muted)</string>
+    <string name="unsupported">This may not work on this device (made for Retroid dual-screen devices).</string>
+</resources>

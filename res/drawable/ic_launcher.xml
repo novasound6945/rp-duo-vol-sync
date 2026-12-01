@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <!-- background disc -->
+    <path android:fillColor="#FF26323F"
+        android:pathData="M24,2a22,22 0 1,0 0.01,0z" />
+    <!-- upper screen -->
+    <path android:fillColor="#FF4FC3F7"
+        android:pathData="M12,9h24a2,2 0 0,1 2,2v10a2,2 0 0,1 -2,2h-24a2,2 0 0,1 -2,-2v-10a2,2 0 0,1 2,-2z" />
+    <!-- lower screen -->
+    <path android:fillColor="#FF81C784"
+        android:pathData="M12,26h24a2,2 0 0,1 2,2v8a2,2 0 0,1 -2,2h-24a2,2 0 0,1 -2,-2v-8a2,2 0 0,1 2,-2z" />
+    <!-- speaker on upper screen -->
+    <path android:fillColor="#FF26323F"
+        android:pathData="M15,14h3l4,-3v10l-4,-3h-3z" />
+    <path android:strokeColor="#FF26323F" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M25,13.5a3.5,3.5 0 0,1 0,5 M28,11.5a6.5,6.5 0 0,1 0,9" />
+    <!-- speaker on lower screen -->
+    <path android:fillColor="#FF26323F"
+        android:pathData="M15,30h3l4,-3v10l-4,-3h-3z" />
+    <path android:strokeColor="#FF26323F" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M25,29.5a3.5,3.5 0 0,1 0,5 M28,27.5a6.5,6.5 0 0,1 0,9" />
+</vector>
