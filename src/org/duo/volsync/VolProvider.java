@@ -6,13 +6,17 @@ import android.content.Context;
 import android.database.Cursor;
 import android.media.AudioManager;
 import android.net.Uri;
+import android.content.pm.PackageManager;
+import android.os.Binder;
 import android.os.Bundle;
+import android.os.Process;
 
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 
 /**
- * Remote-control entry point, guarded by a signature permission.
+ * Remote-control entry point. Only this app and callers signed with the same key may call it;
+ * checked at run time in call() (no shared signature permission, see AndroidManifest.xml).
  *   call("get")                                -> {value:int (-1 = missing)}
  *   call("set", {value:int})                   -> {ok:boolean, value:int}
  *   call("state")                              -> {enabled, main, mainMax, secondary}
@@ -26,6 +30,11 @@ public class VolProvider extends ContentProvider {
     @Override
     public Bundle call(String method, String arg, Bundle extras) {
         Context c = getContext();
+        int caller = Binder.getCallingUid();
+        if (caller != Process.myUid()
+                && c.getPackageManager().checkSignatures(Process.myUid(), caller) != PackageManager.SIGNATURE_MATCH) {
+            throw new SecurityException("caller is not signed with the same key");
+        }
         Bundle out = new Bundle();
         try {
             if ("get".equals(method)) {

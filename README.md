@@ -98,7 +98,7 @@ Gradle 없이 Android SDK 의 build-tools 와 JDK 만 씁니다.
 - 서명: `KEYSTORE`(기본 `./debug.keystore`, 없으면 만듦), `KEY_ALIAS`(기본 `duovolsync`), `KEY_PASS`(기본 `duovolsync-debug`)
 - 결과: `out/duo-vol-sync.apk` 와 배포 묶음 `out/duo-vol-sync-<versionName>.zip`(APK, 설치 스크립트, README)
 
-다른 앱이 Provider(리모컨)를 쓰게 하려면 그 앱과 같은 키로 서명해야 합니다(서명 수준 권한 `org.duo.volsync.permission.WRITE_VOLUME`).
+같은 키로 서명된 앱만 Provider(리모컨)를 부를 수 있습니다(실행 중 서명 검사).
 
 ### 진단
 ```
@@ -209,8 +209,7 @@ No Gradle; only the Android SDK build-tools and a JDK.
 - Signing: `KEYSTORE` (default `./debug.keystore`, created if missing), `KEY_ALIAS` (default `duovolsync`), `KEY_PASS` (default `duovolsync-debug`)
 - Output: `out/duo-vol-sync.apk` and the distribution bundle `out/duo-vol-sync-<versionName>.zip` (APK, install scripts, README)
 
-Another app can use the Provider (remote control) only if it is signed with the same key (signature permission
-`org.duo.volsync.permission.WRITE_VOLUME`).
+Only apps signed with the same key can call the Provider (remote control); this is checked at run time.
 
 ### Diagnostics
 ```

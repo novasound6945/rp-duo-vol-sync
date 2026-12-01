@@ -10,11 +10,6 @@
     android:versionCode="2"
     android:versionName="2.0">
 
-    <!-- Remote control (Provider) is limited to apps signed with the same key. -->
-    <permission
-        android:name="org.duo.volsync.permission.WRITE_VOLUME"
-        android:protectionLevel="signature" />
-
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
     <application
@@ -55,10 +50,12 @@
             </intent-filter>
         </service>
 
+        <!-- Remote control. Exported without a permission: VolProvider.call() lets through only callers
+             signed with the same key (run-time signature check). No shared custom permission is defined,
+             so apps signed with different keys can still be installed side by side. -->
         <provider
             android:name=".VolProvider"
             android:authorities="org.duo.volsync"
-            android:exported="true"
-            android:permission="org.duo.volsync.permission.WRITE_VOLUME" />
+            android:exported="true" />
     </application>
 </manifest>
