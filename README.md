@@ -1,5 +1,9 @@
 # Duo Vol Sync
 
+> **베타 버전입니다.** 사용자 피드백을 받는 중입니다. 써 보시고 문제나 의견이 있으면 [이슈](https://github.com/novasound6945/rp-duo-vol-sync/issues)에 남겨 주세요.
+>
+> **Beta.** Collecting user feedback. If you hit a problem or have a suggestion, please open an [issue](https://github.com/novasound6945/rp-duo-vol-sync/issues).
+
 PC 필요 · 고급 사용자용 / Requires a PC · for advanced users
 
 [한국어](#한국어) | [English](#english)
