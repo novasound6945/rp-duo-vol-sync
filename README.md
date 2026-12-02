@@ -15,7 +15,7 @@ PC 필요 · 고급 사용자용 / Requires a PC · for advanced users
 켜 두면 물리 볼륨 키로 메인 볼륨을 바꿀 때 아래 화면 볼륨도 같은 단계(0~15)로 바뀝니다.
 아래 화면 볼륨을 손으로 따로 바꾸면 다음 볼륨 키를 누를 때까지 그대로 둡니다.
 
-같이 쓰면 좋은 앱: [Duo Swipe Home](https://github.com/novasound6945/rp-duo-extension) (아래 화면 제스처와 최근 앱 패널. 깔려 있으면 그 패널에서도 볼륨 동기화를 켜고 끌 수 있습니다.)
+같이 쓰면 좋은 앱: [Home Extension](https://github.com/novasound6945/rp-duo-extension) (아래 화면 제스처와 최근 앱 패널. 깔려 있으면 그 패널에서도 볼륨 동기화를 켜고 끌 수 있습니다.)
 
 ### 확인한 기기
 - 모델: `Retroid Pocket Duo` (`ro.product.model`)
@@ -87,7 +87,7 @@ adb install --bypass-low-target-sdk-block duo-vol-sync.apk
   그래서 targetSdk 를 올리면 동작하지 않습니다.
 - **APK 를 눌러서는 설치되지 않습니다.** 위 adb 명령이 필요합니다.
 - **강제 종료하면 멈춥니다.** 설정 > 앱에서 '강제 종료'를 하면 시스템이 앱에 방송을 보내지 않으므로, 앱을 다시 한 번 열 때까지 동기화가 멈춥니다.
-- **재부팅 뒤 동작은 확인하지 못했습니다.**
+- **재부팅 뒤에도 동작합니다.** 켜 둔 채 재부팅한 뒤, 앱 프로세스가 없는 상태에서 볼륨 키를 눌렀을 때 아래 화면 값이 따라오는 것을 확인했습니다(앱을 다시 열 필요 없음).
 - **메인이 0 이나 15 일 때**: 메인 볼륨이 이미 0 인데 볼륨 내림을 더 누르면(또는 15 에서 올림을 더 누르면) 아래 화면 값이 1씩 움직이는 것은
   레트로이드 기기 자체 동작입니다. 메인 값이 그대로라 이 앱은 그때 아무것도 쓰지 않습니다.
 - **소리는 귀로 확인하지 못했습니다.** 확인한 것은 값까지입니다: 메인 3 → `secondary_screen_volume_level` 3, `persist.sys.audio.value` 14595 /
@@ -130,7 +130,7 @@ A small app for Retroid dual-screen devices that **keeps the lower-screen app vo
 While it is on, changing the main volume with the hardware volume keys sets the lower-screen volume to the same level (0-15).
 If you change the lower-screen volume by hand, it stays as you set it until the next volume key press.
 
-Companion app: [Duo Swipe Home](https://github.com/novasound6945/rp-duo-extension) (bottom-screen gestures and a recent-apps panel; when installed, its panel can also switch volume sync on and off.)
+Companion app: [Home Extension](https://github.com/novasound6945/rp-duo-extension) (bottom-screen gestures and a recent-apps panel; when installed, its panel can also switch volume sync on and off.)
 
 ### Tested on
 - Model: `Retroid Pocket Duo` (`ro.product.model`)
@@ -203,7 +203,7 @@ In testing this warning appeared only once (not again when the app was reopened 
   Raising targetSdk breaks the app.
 - **Tapping the APK does not install it.** Use the adb command above.
 - **Force stop pauses it.** After "Force stop" in Settings > Apps the system stops delivering broadcasts to the app until you open it again.
-- **Behaviour after a reboot has not been tested.**
+- **It keeps working after a reboot.** Checked by rebooting with the switch on and pressing the volume keys while the app process was not running: the bottom-screen value followed (no need to open the app again).
 - **Main at 0 or 15**: if the main volume is already 0 and you press volume down again (or up at 15), the lower-screen value moves by 1.
   That is the Retroid device's own behaviour; the main value did not change, so this app writes nothing.
 - **Not verified by ear.** Only the values were checked: main 3 -> `secondary_screen_volume_level` 3, `persist.sys.audio.value` 14595;
