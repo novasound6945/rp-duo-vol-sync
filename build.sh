@@ -116,6 +116,7 @@ rm -rf "$STAGE" "$ZIP"
 mkdir -p "$STAGE/duo-vol-sync"
 cp "$APK" "$STAGE/duo-vol-sync/duo-vol-sync.apk"
 cp "$ROOT/install-mac.command" "$ROOT/install-windows.bat" "$ROOT/README.md" "$STAGE/duo-vol-sync/"
+[ -f "$ROOT/LICENSE" ] && cp "$ROOT/LICENSE" "$STAGE/duo-vol-sync/"
 chmod 755 "$STAGE/duo-vol-sync/install-mac.command"
 ( cd "$STAGE" && zip -q -r -X "$ZIP" duo-vol-sync )
 echo "== bundle: $ZIP"

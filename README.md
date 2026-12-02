@@ -11,6 +11,8 @@ PC 필요 · 고급 사용자용 / Requires a PC · for advanced users
 켜 두면 물리 볼륨 키로 메인 볼륨을 바꿀 때 아래 화면 볼륨도 같은 단계(0~15)로 바뀝니다.
 아래 화면 볼륨을 손으로 따로 바꾸면 다음 볼륨 키를 누를 때까지 그대로 둡니다.
 
+같이 쓰면 좋은 앱: [Duo Swipe Home](https://github.com/novasound6945/rp-duo-extension) (아래 화면 제스처와 최근 앱 패널. 깔려 있으면 그 패널에서도 볼륨 동기화를 켜고 끌 수 있습니다.)
+
 ### 확인한 기기
 - 모델: `Retroid Pocket Duo` (`ro.product.model`)
 - 펌웨어: `RPDuo_V1.0.0.157_20261114_082914_user` (`ro.build.display.id`)
@@ -114,12 +116,17 @@ adb uninstall org.duo.volsync
 
 ---
 
+### 라이선스
+오픈소스가 아닙니다. 설치해서 쓰는 것과 개인적으로 빌드·수정하는 것은 자유이고, 재배포·수정본 공개·상업적 이용은 작성자의 사전 허락이 필요합니다. 자세한 내용은 [LICENSE](LICENSE) 를 보세요.
+
 ## English
 
 ### What it does
 A small app for Retroid dual-screen devices that **keeps the lower-screen app volume in step with the main volume**.
 While it is on, changing the main volume with the hardware volume keys sets the lower-screen volume to the same level (0-15).
 If you change the lower-screen volume by hand, it stays as you set it until the next volume key press.
+
+Companion app: [Duo Swipe Home](https://github.com/novasound6945/rp-duo-extension) (bottom-screen gestures and a recent-apps panel; when installed, its panel can also switch volume sync on and off.)
 
 ### Tested on
 - Model: `Retroid Pocket Duo` (`ro.product.model`)
@@ -222,3 +229,6 @@ Prints only while the app process is running (open the settings screen or press 
 adb uninstall org.duo.volsync
 ```
 or remove it from Settings > Apps. The lower-screen volume keeps its last value.
+
+### License
+Not open source. You are free to install and use it, and to build or modify it for your own personal use. Redistribution, publishing modified versions and commercial use need the author's permission in advance. See [LICENSE](LICENSE).
